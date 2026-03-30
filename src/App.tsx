@@ -610,16 +610,18 @@ const KoumoriMascot = ({
     large: 'w-32 h-32 md:w-48 md:h-48'
   };
 
+  const images = import.meta.glob('/src/assets/nyango/*.png', { eager: true, import: 'default' }) as Record<string, string>;
+
   const faceMap: Record<KoumoriMood, string> = {
-    neutral: '/nyango/Cool Bat_1350996110642122832.png',
-    happy: '/nyango/Happy Bat_1350996276220661830.png',
-    sad: '/nyango/Sad_1351002650090672139.png',
-    thinking: '/nyango/Thinking Bat_1382913599999316111.png',
-    excited: '/nyango/Excited Bat_1350996208621191369.png',
-    angry: '/nyango/Angry Bat_1351002192454221896.png',
-    rawr: '/nyango/Evil Bat_1347721745028616193.png',
-    scream: '/nyango/Shocking Bat_1350996613769859153.png',
-    tired: '/nyango/Sleeping Bat_1350996997930225737.png',
+    neutral: images['/src/assets/nyango/Cool Bat_1350996110642122832.png'],
+    happy: images['/src/assets/nyango/Happy Bat_1350996276220661830.png'],
+    sad: images['/src/assets/nyango/Sad_1351002650090672139.png'],
+    thinking: images['/src/assets/nyango/Thinking Bat_1382913599999316111.png'],
+    excited: images['/src/assets/nyango/Excited Bat_1350996208621191369.png'],
+    angry: images['/src/assets/nyango/Angry Bat_1351002192454221896.png'],
+    rawr: images['/src/assets/nyango/Evil Bat_1347721745028616193.png'],
+    scream: images['/src/assets/nyango/Shocking Bat_1350996613769859153.png'],
+    tired: images['/src/assets/nyango/Sleeping Bat_1350996997930225737.png'],
   };
 
   const bubblePosition = "absolute -top-12 right-0 md:-top-16 md:right-0 bg-violet-800 px-4 py-2 rounded-2xl border-2 border-violet-700 shadow-lg text-xs md:text-sm font-black text-indigo-50 whitespace-nowrap z-50";

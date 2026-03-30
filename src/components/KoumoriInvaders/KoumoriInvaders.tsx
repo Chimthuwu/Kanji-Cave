@@ -63,7 +63,7 @@ export const KoumoriInvaders: React.FC<KoumoriInvadersProps> = ({ onBack, onGame
   const t = TRANSLATIONS[language];
 
   const stateRef = useRef({
-    player: { x: 400, y: 540, width: 60, height: 40, color: '#ff6fcf' },
+    player: { x: 700, y: 540, width: 60, height: 40, color: '#ff6fcf' },
     aliens: [] as Alien[],
     bullets: [] as Bullet[],
     particles: [] as Particle[],
