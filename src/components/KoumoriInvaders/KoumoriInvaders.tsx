@@ -4,7 +4,8 @@ import { Home, Play, Heart, Cat, X } from 'lucide-react';
 import { JUKUGO_DATA } from '../../data/jukugo';
 import { addJukugoToSRS } from '../../services/srsService';
 import { Jukugo, Language } from '../../types';
-import { TRANSLATIONS, playSound } from '../../App';
+import { TRANSLATIONS } from '../../App';
+import { playSound } from '../../utils/audio';
 
 interface Entity {
   x: number;
