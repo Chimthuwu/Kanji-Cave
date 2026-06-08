@@ -11,6 +11,75 @@ import { GoogleGenAI, Modality, ThinkingLevel } from "@google/genai";
 import ReactMarkdown from 'react-markdown';
 import * as wanakana from 'wanakana';
 
+// --- Sound Effects Utility ---
+export const playSound = (type: 'plop' | 'correct' | 'wrong' | 'woosh' | 'shoot' | 'explosion') => {
+  try {
+    const AudioContext = window.AudioContext || (window as any).webkitAudioContext;
+    if (!AudioContext) return;
+    const ctx = new AudioContext();
+    const osc = ctx.createOscillator();
+    const gainNode = ctx.createGain();
+    
+    osc.connect(gainNode);
+    gainNode.connect(ctx.destination);
+    
+    const now = ctx.currentTime;
+    
+    if (type === 'plop') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(400, now);
+      osc.frequency.exponentialRampToValueAtTime(600, now + 0.1);
+      gainNode.gain.setValueAtTime(0.3, now);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    } else if (type === 'correct') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(600, now);
+      osc.frequency.setValueAtTime(800, now + 0.05);
+      osc.frequency.setValueAtTime(1000, now + 0.1);
+      gainNode.gain.setValueAtTime(0.2, now);
+      gainNode.gain.linearRampToValueAtTime(0, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    } else if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(300, now);
+      osc.frequency.exponentialRampToValueAtTime(100, now + 0.3);
+      gainNode.gain.setValueAtTime(0.2, now);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    } else if (type === 'woosh') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(200, now);
+      osc.frequency.exponentialRampToValueAtTime(50, now + 0.2);
+      gainNode.gain.setValueAtTime(0.1, now);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+      osc.start(now);
+      osc.stop(now + 0.2);
+    } else if (type === 'shoot') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(800, now);
+      osc.frequency.exponentialRampToValueAtTime(200, now + 0.1);
+      gainNode.gain.setValueAtTime(0.1, now);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    } else if (type === 'explosion') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(100, now);
+      osc.frequency.exponentialRampToValueAtTime(40, now + 0.3);
+      gainNode.gain.setValueAtTime(0.2, now);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+  } catch (err) {
+    // ignore
+  }
+};
+
 const Background = () => (
   <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
     <div className="absolute inset-0 bg-gradient-to-b from-nyan-bg1 via-nyan-bg2 to-nyan-bg3" />
@@ -51,7 +120,7 @@ const MenuCard = ({
   return (
     <div className="flex gap-2 w-full max-w-sm items-stretch group">
       <button
-        onClick={onClick}
+        onClick={() => { playSound('plop'); onClick(); }}
         className={`rich-btn btn-${variant} flex-1 text-left !py-4 !px-6 flex items-center gap-4`}
       >
         <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl shadow-inner border border-white/30 shrink-0">
@@ -66,7 +135,7 @@ const MenuCard = ({
       
       {onInfo && (
         <button
-          onClick={onInfo}
+          onClick={() => { playSound('plop'); onInfo(); }}
           className={`rich-btn btn-${variant} !p-0 w-16 flex items-center justify-center shrink-0 hover:brightness-110 transition-all`}
           title="How to Play"
         >
@@ -807,6 +876,7 @@ export default function App() {
     );
 
     if (targetEnemy) {
+      playSound('correct');
       setEnemies(prev => prev.filter(e => e.id !== targetEnemy.id));
       setScore(s => s + 100);
       setMascotMood('excited');
@@ -854,36 +924,25 @@ export default function App() {
   };
 
   const playTTS = async (text: string) => {
-    if (!process.env.GEMINI_API_KEY) {
-      console.warn("Gemini API key is missing for TTS");
-      return;
-    }
     try {
-      const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-      const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash-preview-tts",
-        contents: [{ parts: [{ text: `Read this Japanese word clearly: ${text}` }] }],
-        config: {
-          responseModalities: [Modality.AUDIO],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: 'Kore' },
-            },
-          },
-        },
-      });
-
-      const base64Audio = response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-      if (base64Audio) {
-        const binary = atob(base64Audio);
-        const bytes = new Uint8Array(binary.length);
-        for (let i = 0; i < binary.length; i++) {
-          bytes[i] = binary.charCodeAt(i);
+      if ('speechSynthesis' in window) {
+        // Cancel any ongoing speech
+        window.speechSynthesis.cancel();
+        
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ja-JP';
+        utterance.rate = 0.9; // Slightly slower for language learning
+        
+        // Wait a small bit in case the voices are loading
+        const voices = window.speechSynthesis.getVoices();
+        const jaVoice = voices.find(v => v.lang.includes('ja') || v.lang.includes('JP'));
+        if (jaVoice) {
+          utterance.voice = jaVoice;
         }
-        const audioBlob = new Blob([bytes], { type: 'audio/wav' });
-        const audioUrl = URL.createObjectURL(audioBlob);
-        const audio = new Audio(audioUrl);
-        audio.play();
+        
+        window.speechSynthesis.speak(utterance);
+      } else {
+        console.warn("Speech Synthesis NOT supported in this browser.");
       }
     } catch (error) {
       console.error("TTS Error:", error);
@@ -902,6 +961,7 @@ export default function App() {
   };
 
   const handleSRSResponse = (quality: number) => {
+    playSound(quality >= 4 ? 'correct' : 'wrong');
     const dueItems = srsDeck.filter(item => item.nextReview <= Date.now());
     const currentItem = dueItems[currentReviewIndex];
     
@@ -1243,6 +1303,7 @@ export default function App() {
 
   const handleMochiAnswer = (answer: Jukugo) => {
     if (answer.id === mochiWord?.id) {
+      playSound('correct');
       setScore(s => s + 150 + (mochiStreak * 10));
       setMochiStreak(s => s + 1);
       setMochiLevel(l => l + 1);
@@ -1251,6 +1312,7 @@ export default function App() {
       startMojiMochi();
       addJukugoToSRS(answer.id);
     } else {
+      playSound('wrong');
       setGameState('gameOver');
     }
   };

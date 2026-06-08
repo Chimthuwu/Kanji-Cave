@@ -4,7 +4,7 @@ import { Home, Play, Heart, Cat, X } from 'lucide-react';
 import { JUKUGO_DATA } from '../../data/jukugo';
 import { addJukugoToSRS } from '../../services/srsService';
 import { Jukugo, Language } from '../../types';
-import { TRANSLATIONS } from '../../App';
+import { TRANSLATIONS, playSound } from '../../App';
 
 interface Entity {
   x: number;
@@ -142,6 +142,7 @@ export const KoumoriInvaders: React.FC<KoumoriInvadersProps> = ({ onBack, onGame
     // Player shooting
     if (s.shootCooldown > 0) s.shootCooldown -= dt;
     if ((s.keys['Space'] || s.keys['ArrowUp'] || s.keys['KeyW']) && s.shootCooldown <= 0) {
+      playSound('shoot');
       s.bullets.push({
         x: s.player.x + s.player.width / 2 - 4,
         y: s.player.y - 10,
@@ -169,6 +170,7 @@ export const KoumoriInvaders: React.FC<KoumoriInvadersProps> = ({ onBack, onGame
       if (b.isPlayer) {
         for (const a of s.aliens) {
           if (a.active && b.x < a.x + a.width && b.x + b.width > a.x && b.y < a.y + a.height && b.y + b.height > a.y) {
+            playSound('explosion');
             a.active = false;
             b.active = false;
             setScore(prev => prev + 100);
