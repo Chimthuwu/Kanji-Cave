@@ -1479,8 +1479,8 @@ export default function App() {
     <div className="min-h-screen font-body selection:bg-koumori-purple selection:text-white text-white">
       <Background />
       
-      {/* Top Controls */}
-      <div className="fixed top-6 right-6 z-[100] flex items-center gap-3">
+      {/* Bottom Controls */}
+      <div className="fixed bottom-6 left-6 z-[100] flex items-center gap-3">
         <button 
           onClick={() => setHighThinking(prev => !prev)}
           className={`rich-btn !px-4 !py-2 !rounded-xl !text-xs font-black uppercase tracking-widest flex items-center gap-2 shadow-lg hover:scale-105 transition-transform ${highThinking ? 'btn-purple' : 'bg-white/10 text-white/50 border-white/20 hover:bg-white/20'}`}
