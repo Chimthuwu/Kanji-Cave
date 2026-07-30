@@ -613,15 +613,15 @@ const KoumoriMascot = ({
   };
 
   const faceMap: Record<KoumoriMood, string> = {
-    neutral: 'https://i.ibb.co/HZS3t37/Bored-or-Whatever-1350997209507958906.png',
-    happy: 'https://i.ibb.co/0RmmN4X3/Happy-Bat-1350996276220661830.png',
-    sad: 'https://i.ibb.co/NdfPWH8d/Sad-1351002650090672139.png',
-    thinking: 'https://i.ibb.co/kVWN2v9Y/Thinking-Bat-1382913599999316111.png',
-    excited: 'https://i.ibb.co/p9whp0r/Excited-Bat-1350996208621191369.png',
-    angry: 'https://i.ibb.co/n8wPkPmf/Angry-Bat-1351002192454221896.png',
-    rawr: 'https://i.ibb.co/v4WHBGY3/Evil-Bat-1347721745028616193.png',
-    scream: 'https://i.ibb.co/xKJ6NqdH/Shocking-Bat-1350996613769859153.png',
-    tired: 'https://i.ibb.co/qFxyz4d3/Sleeping-Bat-1350996997930225737.png',
+    neutral: '/nyango/Bored or Whatever_1350997209507958906.png',
+    happy: '/nyango/Happy_Bat_1350996276220661830.png',
+    sad: '/nyango/Sad_1351002650090672139.png',
+    thinking: '/nyango/Thinking_Bat_1382913599999316111.png',
+    excited: '/nyango/Excited_Bat_1350996208621191369.png',
+    angry: '/nyango/Angry_Bat_1351002192454221896.png',
+    rawr: '/nyango/Evil_Bat_1347721745028616193.png',
+    scream: '/nyango/Shocking_Bat_1350996613769859153.png',
+    tired: '/nyango/Sleeping_Bat_1350996997930225737.png',
   };
 
   const bubblePosition = "absolute -top-12 right-0 md:-top-16 md:right-0 bg-violet-800 px-4 py-2 rounded-2xl border-2 border-violet-700 shadow-lg text-xs md:text-sm font-black text-indigo-50 whitespace-nowrap z-50";
