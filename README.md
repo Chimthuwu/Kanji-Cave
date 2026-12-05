@@ -1,20 +1,46 @@
 <div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+
+# 🦇 Kanji Cave
+
+**蝙蝠先生 (Koumori Sensei): a playful way to practise Japanese vocabulary and reading.**
+
+### [▶ Play it in your browser](https://kanji-cave.pages.dev/)
+
+<img src="docs/screenshots/home.png" alt="Kanji Cave home screen with Koumori Sensei" width="900">
+
 </div>
 
-# Run and deploy your AI Studio app
+## About
 
-This contains everything you need to run your app locally.
+Kanji Cave was made for a friend who teaches Japanese, to share with their students. A bat sensei keeps you company while you learn through short games, reading exercises and review.
 
-View your app in AI Studio: https://ai.studio/apps/52ad7fba-b8c3-4086-b407-7270106b3928
+## Games
 
-## Run Locally
+| Word Catch | MojiMochi |
+| :---: | :---: |
+| ![Word Catch](docs/screenshots/word-catch.png) | ![MojiMochi](docs/screenshots/mojimochi.png) |
+| Type the reading of each falling word. | Pick the right kanji before time runs out. |
 
-**Prerequisites:**  Node.js
+| Koumori Invaders | Game list |
+| :---: | :---: |
+| ![Koumori Invaders](docs/screenshots/koumori-invaders.png) | ![Game list](docs/screenshots/games.png) |
+| Defend the bat cave. | Choose a game. |
 
+## Study
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Reading exercises from beginner to advanced, plus spaced-repetition (SRS) review.
+
+![Reading exercises](docs/screenshots/reading.png)
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org).
+
+```bash
+npm install
+npm run dev
+```
+
+## Built with
+
+React, TypeScript, Vite and Tailwind CSS. Hosted on Cloudflare Pages.
